@@ -7,6 +7,7 @@
 | Rizky Kamil Ajie - 2023071051 | Stereo: capture, kalibrasi, depth/3D | 20% |
 | Ferdinan Indra Fata - 2023071059 | Kontrol: firmware Arduino, serial, transform, spot feedback | 20% |
 | Fadil Muhamad Prasetya - 2023071068 | UI, logging, pengujian, dokumentasi, video | 20% |
+| Total | 100% |
 
 ## 1. Ringkasan & Tujuan
 
