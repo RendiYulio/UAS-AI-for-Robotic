@@ -1,0 +1,49 @@
+# System Configuration for Pan-Tilt Stereo Target Pointer
+serial:
+  port: "/dev/ttyUSB0"      # Arduino Uno (CH340) terdeteksi di /dev/ttyUSB0
+  baud: 115200
+  timeout: 1.0
+  watchdog_ms: 500
+
+camera:
+  mode: "dual"              # 'dual' (2 CSI cameras) or 'single_sbs'
+  backend: "gst"            # 'gst' (Jetson CSI / nvarguscamerasrc) or 'v4l2'
+  device_id: 0              # For single_sbs mode
+  device_left: 0            # Argus sensor-id for LEFT (dual mode)
+  device_right: 1           # Argus sensor-id for RIGHT (dual mode)
+  flip_method: 0
+  width: 1920               # Per-eye capture resolution for dual mode
+  height: 1080
+  fps: 30
+  process_width: 640        # Downscaled resolution used by the vision pipeline
+  process_height: 360
+
+pan_tilt:
+  pan_min_deg: -80.0
+  pan_max_deg: 80.0
+  tilt_min_deg: -45.0
+  tilt_max_deg: 45.0
+  # Pivot offset relative to stereo camera center (in cm: [X_right, Y_down, Z_forward])
+  pivot_offset: [0.0, -5.0, 3.0]
+  pan_zero_offset: 0.0
+  tilt_zero_offset: 0.0
+
+laser:
+  enabled: true              # KY-008 dikontrol lewat Arduino (pin D8)
+  pin: 8                     # informatif (firmware: PIN_LASER)
+  active_high: true          # KY-008: S HIGH = laser ON
+  safe_state: "off"          # laser OFF saat SAFE / watchdog
+  startup_on: false          # laser OFF saat boot
+
+spot_feedback:
+  enabled: true
+  kp_pan: 0.05               # Proportional gain for pan (deg per pixel error)
+  kp_tilt: 0.05              # Proportional gain for tilt (deg per pixel error)
+  deadband_px: 5.0           # Stop adjusting if spot within 5px of target center
+  max_iterations: 10         # Max adjustment steps per frame
+
+depth:
+  num_disparities: 64        # Must be divisible by 16
+  block_size: 9              # Odd number >= 5
+  min_depth_cm: 20.0        # Minimum valid stereo depth in cm
+  max_depth_cm: 200.0       # Maximum valid stereo depth in cm

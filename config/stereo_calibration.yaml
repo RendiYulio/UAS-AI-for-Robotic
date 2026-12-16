@@ -1,0 +1,32 @@
+# Default / Placeholder Stereo Calibration Parameters
+# Run tools/capture_calib_images.py and src/calibration/stereo_calibrate.py to populate actual parameters.
+camera_matrix_left:
+  [ [600.0, 0.0, 320.0],
+    [0.0, 600.0, 240.0],
+    [0.0, 0.0, 1.0] ]
+
+dist_coeffs_left: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+camera_matrix_right:
+  [ [600.0, 0.0, 320.0],
+    [0.0, 600.0, 240.0],
+    [0.0, 0.0, 1.0] ]
+
+dist_coeffs_right: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+R:
+  [ [1.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0],
+    [0.0, 0.0, 1.0] ]
+
+T: [-6.0, 0.0, 0.0] # Baseline ~6 cm
+
+Q:
+  [ [1.0, 0.0, 0.0, -320.0],
+    [0.0, 1.0, 0.0, -240.0],
+    [0.0, 0.0, 0.0, 600.0],
+    [0.0, 0.0, 0.1667, 0.0] ]
+
+image_size: [640, 480]
+baseline_cm: 6.0
+focal_length_px: 600.0
