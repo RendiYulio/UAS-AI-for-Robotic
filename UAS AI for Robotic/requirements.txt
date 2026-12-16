@@ -1,9 +1,0 @@
-# Requirements for UAS AI for Robotics Project
-# Note: OpenCV (opencv-python / cv2) is pre-installed via NVIDIA JetPack.
-# DO NOT run 'pip install opencv-python' on Jetson Nano to prevent overwriting JetPack OpenCV.
-
-numpy>=1.18.0,<1.20.0
-pyserial>=3.4
-PyYAML>=5.1
-matplotlib>=3.0.0
-pandas>=1.0.0
